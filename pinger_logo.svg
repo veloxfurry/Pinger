@@ -1,0 +1,63 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Глубокий тёмный фон жидкого стекла -->
+    <linearGradient id="glassBg" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C1C1E"/>
+      <stop offset="45%" stop-color="#0E0E10"/>
+      <stop offset="100%" stop-color="#070708"/>
+    </linearGradient>
+
+    <!-- Верхний световой блик (преломление света) -->
+    <linearGradient id="glassSheen" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Градиентная стеклянная обводка -->
+    <linearGradient id="glassBorder" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <!-- Градиент расходящихся волн пинга -->
+    <radialGradient id="pulseGlow" cx="128" cy="128" r="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.25"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Мягкое свечение для центральной точки и импульса -->
+    <filter id="whiteGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Сильно скруглённая основа иконки (squircle) -->
+  <rect x="8" y="8" width="240" height="240" rx="64" fill="url(#glassBg)"/>
+  <rect x="8" y="8" width="240" height="240" rx="64" fill="url(#glassSheen)"/>
+  <rect x="8.75" y="8.75" width="238.5" height="238.5" rx="63.25" stroke="url(#glassBorder)" stroke-width="1.5"/>
+
+  <!-- Мягкое фоновое свечение от центра -->
+  <circle cx="128" cy="128" r="88" fill="url(#pulseGlow)"/>
+
+  <!-- Внешняя волна пинга (разорванный круг в стиле радара/сигнала) -->
+  <circle cx="128" cy="128" r="76" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="140 35 60 35" stroke-linecap="round"/>
+
+  <!-- Средняя волна пинга -->
+  <circle cx="128" cy="128" r="52" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="2.5" stroke-dasharray="180 40" stroke-linecap="round"/>
+
+  <!-- Внутренняя яркая волна -->
+  <circle cx="128" cy="128" r="28" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="3"/>
+
+  <!-- Линия сетевого импульса (символизирует отклик/пинг) -->
+  <path d="M58 128 H94 L106 102 L122 154 L136 114 L146 128 H198" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#whiteGlow)"/>
+
+  <!-- Центральное ядро сигнала -->
+  <circle cx="128" cy="128" r="6" fill="#FFFFFF" filter="url(#whiteGlow)"/>
+</svg>
